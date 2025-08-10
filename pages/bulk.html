@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bulk Orders - E-MANDI</title>
+    <link rel="stylesheet" href="../styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <h1>E-MANDI</h1>
+            </div>
+            <div class="nav-links">
+                <div class="search-container">
+                    <input type="text" id="search-input" placeholder="Search vegetables...">
+                    <button id="search-button" class="btn">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </div>
+                <select id="language-selector">
+                    <option value="en">English</option>
+                    <option value="hi">हिंदी</option>
+                    <option value="te">తెలుగు</option>
+                </select>
+                <button id="theme-toggle">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <div class="auth-buttons">
+                    <a href="auth/login.html" class="btn btn-outline">Login</a>
+                    <a href="auth/register.html" class="btn btn-primary">Register</a>
+                </div>
+                <a href="../index.html">Home</a>
+                <a href="market.html">Market Prices</a>
+                <a href="compare.html">Compare Rates</a>
+                <a href="bulk.html" class="active">Bulk Orders</a>
+                <a href="help.html">Help</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="bulk-page">
+        <h1>Bulk Orders</h1>
+        
+        <div class="bulk-form">
+            <form id="bulk-order-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="vegetable">Vegetable</label>
+                        <select id="vegetable" required>
+                            <option value="">Select Vegetable</option>
+                            <option value="tomato">Tomatoes</option>
+                            <option value="potato">Potatoes</option>
+                            <option value="onion">Onions</option>
+                            <option value="cabbage">Cabbage</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="quantity">Quantity (kg)</label>
+                        <input type="number" id="quantity" min="1" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="delivery-date">Delivery Date</label>
+                        <input type="date" id="delivery-date" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="market">Preferred Market</label>
+                        <select id="market" required>
+                            <option value="">Select Market</option>
+                            <option value="mumbai">Mumbai</option>
+                            <option value="delhi">Delhi</option>
+                            <option value="bangalore">Bangalore</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="address">Delivery Address</label>
+                    <textarea id="address" rows="3" required></textarea>
+                </div>
+
+                <div class="bulk-summary">
+                    <h3>Order Summary</h3>
+                    <div class="summary-row">
+                        <span>Subtotal</span>
+                        <span>₹1,200</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Delivery Fee</span>
+                        <span>₹100</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Tax (5%)</span>
+                        <span>₹65</span>
+                    </div>
+                    <div class="summary-total">
+                        <span>Total</span>
+                        <span>₹1,365</span>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary">Place Bulk Order</button>
+            </form>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <a href="../index.html">Home</a>
+                <a href="market.html">Market Prices</a>
+                <a href="compare.html">Compare Rates</a>
+                <a href="bulk.html">Bulk Orders</a>
+            </div>
+            <div class="footer-section">
+                <h3>Help & Support</h3>
+                <a href="help.html">FAQ</a>
+                <a href="help.html#guide">User Guide</a>
+                <a href="help.html#support">Support Center</a>
+            </div>
+            <div class="footer-section">
+                <h3>Connect With Us</h3>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 E-MANDI. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Calculate order summary
+        document.getElementById('bulk-order-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Order placed successfully! We will contact you shortly.');
+        });
+    </script>
+    <script src="../js/search.js"></script>
+</body>
+</html>

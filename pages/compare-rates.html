@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compare Rates - E-Mandi</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: #FFF9E6;
+        }
+
+        .navbar {
+            background-color: #50C878;
+            padding: 1rem 2rem;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            margin-right: 20px;
+            font-weight: 500;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 20px;
+        }
+
+        .price-comparison {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .chart-container {
+            margin: 2rem 0;
+            height: 400px;
+        }
+
+        .price-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 2rem;
+        }
+
+        .price-table th, .price-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        .price-table th {
+            background-color: #f8f8f8;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .trend-up {
+            color: #22c55e;
+        }
+
+        .trend-down {
+            color: #ef4444;
+        }
+
+        .market-select {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .market-btn {
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: 5px;
+            background: #f8f8f8;
+            color: #333;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .market-btn.active {
+            background: #50C878;
+            color: white;
+        }
+
+        .market-btn:hover {
+            background: #45b066;
+            color: white;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 15px;
+            }
+            
+            .price-comparison {
+                padding: 1.5rem;
+            }
+
+            .price-table th, .price-table td {
+                padding: 0.8rem;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-links">
+            <a href="../index.html"><i class="fas fa-home"></i> Home</a>
+            <a href="market.html"><i class="fas fa-store"></i> Market</a>
+            <a href="market-prices.html"><i class="fas fa-tags"></i> Market Prices</a>
+            <a href="compare-rates.html" class="active"><i class="fas fa-balance-scale"></i> Compare Rates</a>
+            <a href="help.html"><i class="fas fa-question-circle"></i> Help</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="price-comparison">
+            <h1>Market Price Trends</h1>
+            
+            <div class="market-select">
+                <button class="market-btn active" onclick="updateMarket('weekly')">Weekly Trends</button>
+                <button class="market-btn" onclick="updateMarket('monthly')">Monthly Trends</button>
+                <button class="market-btn" onclick="updateMarket('yearly')">Yearly Trends</button>
+            </div>
+
+            <div class="chart-container">
+                <canvas id="priceChart"></canvas>
+            </div>
+
+            <table class="price-table">
+                <thead>
+                    <tr>
+                        <th>Vegetable</th>
+                        <th>Current Price</th>
+                        <th>Previous Price</th>
+                        <th>Change</th>
+                        <th>Trend</th>
+                    </tr>
+                </thead>
+                <tbody id="priceTableBody">
+                    <!-- Table data will be populated by JavaScript -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        // Sample data for different time periods
+        const marketData = {
+            weekly: {
+                labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+                datasets: {
+                    'Tomatoes': [40, 42, 41, 43, 45, 44, 40],
+                    'Potatoes': [25, 24, 26, 25, 23, 24, 25],
+                    'Onions': [35, 36, 34, 35, 38, 37, 35],
+                    'Carrots': [30, 31, 29, 30, 32, 31, 30]
+                }
+            },
+            monthly: {
+                labels: ['Week 1', 'Week 2', 'Week 3', 'Week 4'],
+                datasets: {
+                    'Tomatoes': [38, 40, 43, 40],
+                    'Potatoes': [23, 25, 24, 25],
+                    'Onions': [33, 35, 37, 35],
+                    'Carrots': [28, 30, 31, 30]
+                }
+            },
+            yearly: {
+                labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+                datasets: {
+                    'Tomatoes': [35, 38, 40, 42, 45, 43, 40, 38, 41, 43, 42, 40],
+                    'Potatoes': [20, 22, 25, 24, 23, 25, 26, 24, 23, 25, 24, 25],
+                    'Onions': [30, 32, 35, 36, 38, 37, 35, 33, 34, 36, 35, 35],
+                    'Carrots': [25, 27, 30, 31, 32, 30, 29, 28, 30, 31, 30, 30]
+                }
+            }
+        };
+
+        let currentChart = null;
+
+        function createChart(period) {
+            const ctx = document.getElementById('priceChart').getContext('2d');
+            const data = marketData[period];
+            
+            // Destroy existing chart if it exists
+            if (currentChart) {
+                currentChart.destroy();
+            }
+
+            // Create datasets for Chart.js
+            const datasets = Object.entries(data.datasets).map(([vegetable, prices], index) => ({
+                label: vegetable,
+                data: prices,
+                borderColor: getColor(index),
+                tension: 0.4,
+                fill: false
+            }));
+
+            currentChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: data.labels,
+                    datasets: datasets
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: false,
+                            title: {
+                                display: true,
+                                text: 'Price (₹/kg)'
+                            }
+                        }
+                    }
+                }
+            });
+
+            updatePriceTable(period);
+        }
+
+        function updatePriceTable(period) {
+            const tableBody = document.getElementById('priceTableBody');
+            const data = marketData[period];
+            tableBody.innerHTML = '';
+
+            Object.entries(data.datasets).forEach(([vegetable, prices]) => {
+                const currentPrice = prices[prices.length - 1];
+                const previousPrice = prices[prices.length - 2];
+                const change = ((currentPrice - previousPrice) / previousPrice * 100).toFixed(1);
+                const trend = change >= 0 ? 'up' : 'down';
+
+                const row = `
+                    <tr>
+                        <td>${vegetable}</td>
+                        <td>₹${currentPrice}/kg</td>
+                        <td>₹${previousPrice}/kg</td>
+                        <td class="trend-${trend}">${change}%</td>
+                        <td>
+                            <i class="fas fa-arrow-${trend} trend-${trend}"></i>
+                        </td>
+                    </tr>
+                `;
+                tableBody.innerHTML += row;
+            });
+        }
+
+        function getColor(index) {
+            const colors = ['#50C878', '#FF6B6B', '#4ECDC4', '#FFD93D'];
+            return colors[index % colors.length];
+        }
+
+        function updateMarket(period) {
+            // Update button states
+            document.querySelectorAll('.market-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+
+            // Update chart
+            createChart(period);
+        }
+
+        // Initialize with weekly data
+        document.addEventListener('DOMContentLoaded', () => {
+            createChart('weekly');
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Continuous Typewriter Effect</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      background-color: #f0f0f0;
+    }
+
+    .typewriter-container {
+      text-align: center;
+    }
+
+    .typewriter {
+      font-size: 24px;
+      font-weight: bold;
+      color: #333;
+      white-space: nowrap;
+      overflow: hidden;
+      border-right: 2px solid black; /* Cursor effect */
+    }
+
+    .cursor {
+      display: inline-block;
+      animation: blink 0.5s step-end infinite;
+    }
+
+    @keyframes blink {
+      50% {
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="typewriter-container">
+    <div class="typewriter" id="typewriter"></div>
+  </div>
+
+  <script>
+    const text = "Hello, I'm a UI/UX Designer!";
+    const speed = 100; // Typing speed in milliseconds
+    const delay = 1000; // Delay before restarting the animation
+    let index = 0;
+
+    function typeWriter() {
+      const element = document.getElementById("typewriter");
+      if (index < text.length) {
+        element.innerHTML += text.charAt(index);
+        index++;
+        setTimeout(typeWriter, speed);
+      } else {
+        setTimeout(() => {
+          // Clear the text and restart the animation
+          index = 0;
+          element.innerHTML = "";
+          typeWriter();
+        }, delay);
+      }
+    }
+
+    typeWriter();
+  </script>
+</body>
+</html>

@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bulk Orders - E-MANDI</title>
+    <link rel="stylesheet" href="../styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .bulk-order-hero {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 4rem 2rem;
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .bulk-order-hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .bulk-order-hero p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .order-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 3rem;
+        }
+
+        .order-form {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--text-dark);
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid #eee;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: var(--primary);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(80, 200, 120, 0.1);
+        }
+
+        /* Custom Select Styling */
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            background: white;
+            font-family: 'Poppins';
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 5px rgba(80, 200, 120, 0.3);
+        }
+
+        .form-group select option {
+            padding: 10px;
+            background: white;
+        }
+
+        /* Remove default select arrow in IE */
+        .form-group select::-ms-expand {
+            display: none;
+        }
+
+        .order-summary {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 2rem;
+            height: fit-content;
+        }
+
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #eee;
+        }
+
+        .summary-total {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 2px solid var(--primary);
+        }
+
+        .submit-btn {
+            background: var(--primary);
+            color: white;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 500;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.3s ease;
+        }
+
+        .submit-btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .benefits {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin: 4rem 0;
+            padding: 0 2rem;
+        }
+
+        .benefit-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .benefit-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .benefit-card i {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .benefit-card h3 {
+            margin-bottom: 1rem;
+            color: var(--text-dark);
+        }
+
+        .benefit-card p {
+            color: var(--text-light);
+        }
+
+        @media (max-width: 768px) {
+            .order-container {
+                grid-template-columns: 1fr;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .order-summary {
+                position: static;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-links">
+            <a href="../index.html"><i class="fas fa-home"></i> Home</a>
+            <a href="market.html"><i class="fas fa-store"></i> Market</a>
+            <a href="market-prices.html"><i class="fas fa-tags"></i> Market Prices</a>
+            <a href="bulk-order.html" class="active"><i class="fas fa-box"></i> Bulk Order</a>
+            <a href="compare-rates.html"><i class="fas fa-balance-scale"></i> Compare Rates</a>
+            <a href="help.html"><i class="fas fa-question-circle"></i> Help</a>
+        </div>
+    </nav>
+
+    <div class="bulk-order-hero">
+        <h1>Bulk Orders</h1>
+        <p>Get the best prices for large quantity purchases directly from farmers</p>
+    </div>
+
+    <div class="order-container">
+        <div class="order-form">
+            <h2>Place Your Order</h2>
+            <form id="bulkOrderForm" class="form-grid">
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" required placeholder="Your full name">
+                </div>
+                <div class="form-group">
+                    <label for="business">Business Name (Optional)</label>
+                    <input type="text" id="business" placeholder="Your business name">
+                </div>
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" required placeholder="your@email.com">
+                </div>
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" required placeholder="Your contact number">
+                </div>
+                <div class="form-group">
+                    <label for="vegetable">Vegetable Type</label>
+                    <select id="vegetable" required>
+                        <option value="">Select vegetable</option>
+                        <option value="tomato">Tomatoes</option>
+                        <option value="potato">Potatoes</option>
+                        <option value="onion">Onions</option>
+                        <option value="carrot">Carrots</option>
+                        <option value="cabbage">Cabbage</option>
+                        <option value="cauliflower">Cauliflower</option>
+                        <option value="cucumber">Cucumber</option>
+                        <option value="spinach">Spinach</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="quantity">Quantity (kg)</label>
+                    <input type="number" id="quantity" required min="10" placeholder="Minimum 10kg">
+                </div>
+                <div class="form-group">
+                    <label for="delivery-date">Preferred Delivery Date</label>
+                    <input type="date" id="delivery-date" required>
+                </div>
+                <div class="form-group">
+                    <label for="delivery-time">Preferred Time Slot</label>
+                    <select id="delivery-time" required>
+                        <option value="">Select time slot</option>
+                        <option value="morning">Morning (9 AM - 12 PM)</option>
+                        <option value="afternoon">Afternoon (12 PM - 3 PM)</option>
+                        <option value="evening">Evening (3 PM - 6 PM)</option>
+                    </select>
+                </div>
+                <div class="form-group full-width">
+                    <label for="address">Delivery Address</label>
+                    <textarea id="address" rows="3" required placeholder="Enter your complete delivery address"></textarea>
+                </div>
+                <div class="form-group full-width">
+                    <label for="notes">Special Instructions (Optional)</label>
+                    <textarea id="notes" rows="2" placeholder="Any special requirements or notes"></textarea>
+                </div>
+                <div class="form-group full-width">
+                    <button type="submit" class="submit-btn">Place Bulk Order</button>
+                </div>
+            </form>
+        </div>
+
+        <div class="order-summary">
+            <h2>Order Summary</h2>
+            <div class="summary-item">
+                <span>Base Price</span>
+                <span id="basePrice">₹0.00</span>
+            </div>
+            <div class="summary-item">
+                <span>Bulk Discount</span>
+                <span id="discount">-₹0.00</span>
+            </div>
+            <div class="summary-item">
+                <span>Delivery Fee</span>
+                <span id="deliveryFee">₹0.00</span>
+            </div>
+            <div class="summary-total">
+                <span>Total</span>
+                <span id="totalPrice">₹0.00</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="benefits">
+        <div class="benefit-card">
+            <i class="fas fa-percentage"></i>
+            <h3>Bulk Discounts</h3>
+            <p>Get special rates for bulk purchases starting from 10kg</p>
+        </div>
+        <div class="benefit-card">
+            <i class="fas fa-truck"></i>
+            <h3>Free Delivery</h3>
+            <p>Free delivery for orders above 100kg within city limits</p>
+        </div>
+        <div class="benefit-card">
+            <i class="fas fa-leaf"></i>
+            <h3>Farm Fresh</h3>
+            <p>Direct from farms to ensure maximum freshness</p>
+        </div>
+        <div class="benefit-card">
+            <i class="fas fa-clock"></i>
+            <h3>Quick Processing</h3>
+            <p>Orders processed within 24 hours of confirmation</p>
+        </div>
+    </div>
+
+    <script>
+        // Calculate order summary
+        function updateOrderSummary() {
+            const quantity = document.getElementById('quantity').value || 0;
+            const basePrice = quantity * 40; // Example base price per kg
+            const discount = quantity >= 100 ? basePrice * 0.1 : 0; // 10% discount for orders >= 100kg
+            const deliveryFee = quantity >= 100 ? 0 : 200; // Free delivery for orders >= 100kg
+            const total = basePrice - discount + deliveryFee;
+
+            document.getElementById('basePrice').textContent = `₹${basePrice.toFixed(2)}`;
+            document.getElementById('discount').textContent = `-₹${discount.toFixed(2)}`;
+            document.getElementById('deliveryFee').textContent = `₹${deliveryFee.toFixed(2)}`;
+            document.getElementById('totalPrice').textContent = `₹${total.toFixed(2)}`;
+        }
+
+        // Set minimum date to tomorrow
+        const tomorrow = new Date();
+        tomorrow.setDate(tomorrow.getDate() + 1);
+        document.getElementById('delivery-date').min = tomorrow.toISOString().split('T')[0];
+
+        // Update summary when quantity changes
+        document.getElementById('quantity').addEventListener('input', updateOrderSummary);
+
+        // Form submission
+        document.getElementById('bulkOrderForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for your order! We will contact you shortly to confirm the details.');
+            this.reset();
+            updateOrderSummary();
+        });
+
+        // Initial summary calculation
+        updateOrderSummary();
+    </script>
+</body>
+</html>

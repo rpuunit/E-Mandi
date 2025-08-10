@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Help & Support - E-MANDI</title>
+    <link rel="stylesheet" href="../styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: #FFF9E6;
+            color: #333333;
+        }
+
+        .navbar {
+            background: #228B22;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-links a {
+            color: #FFFFFF;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #FFD700;
+        }
+
+        .help-container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+            margin-top: 6rem;
+        }
+
+        .help-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            margin-top: 9rem;
+        }
+
+        .help-header h1 {
+            color: #333333;
+            margin-bottom: 3rem;
+        }
+
+        .help-header p {
+            color: #707070;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .help-grid {
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            gap: 2rem;
+            align-items: start;
+        }
+
+        .help-nav {
+            background: #FFFFFF;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            border: 1px solid #D3D3D3;
+        }
+
+        .help-nav h3 {
+            color: #333333;
+            margin-bottom: 1rem;
+        }
+
+        .help-nav a {
+            color: #707070;
+            text-decoration: none;
+            padding: 0.5rem;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+
+        .help-nav a:hover,
+        .help-nav a.active {
+            background: #F5F5F5;
+            color: #50C878;
+        }
+
+        .help-nav i {
+            color: #008080;
+        }
+
+        .help-content {
+            background: #FFFFFF;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            border: 1px solid #D3D3D3;
+        }
+
+        .help-section {
+            margin-bottom: 2rem;
+        }
+
+        .help-section h2 {
+            color: #333333;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #FFD700;
+        }
+
+        .contact-card {
+            background: #F5F5F5;
+            padding: 1.5rem;
+            border-radius: 8px;
+            text-align: center;
+            margin-bottom: 1rem;
+            border: 1px solid #D3D3D3;
+        }
+
+        .contact-card i {
+            font-size: 2rem;
+            color: #50C878;
+            margin-bottom: 1rem;
+        }
+
+        .contact-card h4 {
+            color: #333333;
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-card p {
+            color: #707070;
+            margin: 0;
+        }
+
+        .faq-item {
+            margin-bottom: 1.5rem;
+        }
+
+        .faq-question {
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .faq-answer {
+            padding-left: 1.5rem;
+            border-left: 3px solid #eee;
+            margin-top: 0.5rem;
+            display: none;
+        }
+
+        .faq-answer.show {
+            display: block;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .guide-steps {
+            counter-reset: step;
+            list-style: none;
+            padding: 0;
+        }
+
+        .guide-step {
+            position: relative;
+            padding-left: 3rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .guide-step::before {
+            counter-increment: step;
+            content: counter(step);
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 2rem;
+            height: 2rem;
+            background: #50C878;
+            color: #FFFFFF;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .guide-step h3 {
+            color: #333333;
+            margin-bottom: 0.5rem;
+        }
+
+        .guide-step p {
+            color: #707070;
+        }
+
+        .error-message {
+            color: #FF4500;
+            margin-top: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <h1>E-MANDI</h1>
+            </div>
+            <div class="nav-links">
+                <div class="search-container">
+                    <input type="text" id="search-input" placeholder="Search vegetables...">
+                    <button id="search-button" class="btn">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </div>
+                <select id="language-selector">
+                    <option value="en">English</option>
+                    <option value="hi">हिंदी</option>
+                    <option value="te">తెలుగు</option>
+                </select>
+                <div class="auth-buttons">
+                    <a href="auth/login.html" class="btn btn-outline">Login</a>
+                    <a href="auth/register.html" class="btn btn-primary">Register</a>
+                </div>
+                <a href="../index.html"><i class="fas fa-home"></i> Home</a>
+                <a href="market.html"><i class="fas fa-store"></i> Market</a>
+                <a href="market-prices.html"><i class="fas fa-tags"></i> Market Prices</a>
+                <a href="compare-rates.html"><i class="fas fa-balance-scale"></i> Compare Rates</a>
+                <a href="help.html" class="active"><i class="fas fa-question-circle"></i> Help</a>
+            </div>
+        </nav>
+    </header>
+
+    <div class="help-container">
+        <div class="help-header">
+            <h1><i class="fas fa-question-circle"></i> Help & Support</h1>
+            <p>Find answers to common questions and learn how to use E-MANDI</p>
+        </div>
+
+        <div class="help-grid">
+            <nav class="help-nav">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="#faq" class="active"><i class="fas fa-question"></i> FAQ</a></li>
+                    <li><a href="#contact"><i class="fas fa-envelope"></i> Contact Us</a></li>
+                    <li><a href="#guide"><i class="fas fa-book"></i> User Guide</a></li>
+                    <li><a href="#terms"><i class="fas fa-file-alt"></i> Terms & Conditions</a></li>
+                    <li><a href="#privacy"><i class="fas fa-shield-alt"></i> Privacy Policy</a></li>
+                </ul>
+            </nav>
+
+            <div class="help-content">
+                <section id="faq" class="help-section">
+                    <h2>Frequently Asked Questions</h2>
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleAnswer(this)">
+                            How do I place a bulk order? <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            To place a bulk order, navigate to the Bulk Order page, select your desired vegetables and quantities, fill in your delivery details, and click "Place Order". Our team will contact you to confirm your order.
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleAnswer(this)">
+                            How are the prices determined? <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            Prices are determined based on real-time market rates, supply and demand, and quality of produce. We update our prices daily to ensure you get the best deals.
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleAnswer(this)">
+                            What is the minimum order quantity? <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            The minimum order quantity varies by vegetable but is typically 5kg for most items. For bulk orders above 100kg, please contact us directly for special rates.
+                        </div>
+                    </div>
+                </section>
+
+                <section id="contact" class="help-section">
+                    <h2>Contact Us</h2>
+                    <div class="contact-grid">
+                        <div class="contact-card">
+                            <i class="fas fa-phone"></i>
+                            <h4>Phone Support</h4>
+                            <p>+91 8309943453</p>
+                            <p>Mon-Sat: 9AM to 6PM</p>
+                        </div>
+                        <div class="contact-card">
+                            <i class="fas fa-envelope"></i>
+                            <h4>Email Support</h4>
+                            <p>support@emandi.com</p>
+                            <p>Response within 24 hours</p>
+                        </div>
+                        <div class="contact-card">
+                            <i class="fas fa-comments"></i>
+                            <h4>Live Chat</h4>
+                            <p>Available 24/7</p>
+                            <p>Average response time: 5 mins</p>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="guide" class="help-section">
+                    <h2>User Guide</h2>
+                    <ol class="guide-steps">
+                        <li class="guide-step">
+                            <h3>Compare Market Prices</h3>
+                            <p>Use our Compare Rates feature to check prices across different markets and find the best deals.</p>
+                        </li>
+                        <li class="guide-step">
+                            <h3>Place Your Order</h3>
+                            <p>Select your vegetables and quantities in the Bulk Order section. Fill in your delivery details accurately.</p>
+                        </li>
+                        <li class="guide-step">
+                            <h3>Order Confirmation</h3>
+                            <p>Our team will contact you to confirm your order and provide delivery timeline.</p>
+                        </li>
+                        <li class="guide-step">
+                            <h3>Track Your Delivery</h3>
+                            <p>Once confirmed, you can track your order status through our tracking system.</p>
+                        </li>
+                    </ol>
+                </section>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleAnswer(question) {
+            const answer = question.nextElementSibling;
+            const icon = question.querySelector('i');
+            
+            // Toggle answer visibility
+            answer.classList.toggle('show');
+            
+            // Toggle icon
+            if (answer.classList.contains('show')) {
+                icon.classList.replace('fa-chevron-down', 'fa-chevron-up');
+            } else {
+                icon.classList.replace('fa-chevron-up', 'fa-chevron-down');
+            }
+        }
+
+        // Handle navigation highlighting
+        document.querySelectorAll('.help-nav a').forEach(link => {
+            link.addEventListener('click', function() {
+                document.querySelectorAll('.help-nav a').forEach(l => l.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+    </script>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <a href="../index.html">Home</a>
+                <a href="market.html">Market Prices</a>
+                <a href="compare.html">Compare Rates</a>
+                <a href="help.html">Help</a>
+            </div>
+            <div class="footer-section">
+                <h3>Help & Support</h3>
+                <a href="help.html">FAQ</a>
+                <a href="help.html#guide">User Guide</a>
+                <a href="help.html#support">Support Center</a>
+            </div>
+            <div class="footer-section">
+                <h3>Connect With Us</h3>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 E-MANDI. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="../script.js"></script>
+    <script src="../js/search.js"></script>
+</body>
+</html>

@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compare Rates - E-MANDI</title>
+    <link rel="stylesheet" href="../styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <h1>E-MANDI</h1>
+            </div>
+            <div class="nav-links">
+                <div class="search-container">
+                    <input type="text" id="search-input" placeholder="Search vegetables...">
+                    <button id="search-button" class="btn">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </div>
+                <select id="language-selector">
+                    <option value="en">English</option>
+                    <option value="hi">हिंदी</option>
+                    <option value="te">తెలుగు</option>
+                </select>
+                <button id="theme-toggle">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <div class="auth-buttons">
+                    <a href="auth/login.html" class="btn btn-outline">Login</a>
+                    <a href="auth/register.html" class="btn btn-primary">Register</a>
+                </div>
+                <a href="../index.html">Home</a>
+                <a href="market.html">Market Prices</a>
+                <a href="compare.html" class="active">Compare Rates</a>
+                <a href="bulk.html">Bulk Orders</a>
+                <a href="help.html">Help</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="compare-page">
+        <h1>Compare Market Rates</h1>
+        
+        <div class="comparison-controls">
+            <div class="market-select">
+                <select id="market1">
+                    <option value="">Select First Market</option>
+                    <option value="mumbai">Mumbai</option>
+                    <option value="delhi">Delhi</option>
+                    <option value="bangalore">Bangalore</option>
+                </select>
+            </div>
+            <div class="market-select">
+                <select id="market2">
+                    <option value="">Select Second Market</option>
+                    <option value="mumbai">Mumbai</option>
+                    <option value="delhi">Delhi</option>
+                    <option value="bangalore">Bangalore</option>
+                </select>
+            </div>
+            <div class="market-select">
+                <select id="vegetable-select">
+                    <option value="">Select Vegetable</option>
+                    <option value="tomato">Tomatoes</option>
+                    <option value="potato">Potatoes</option>
+                    <option value="onion">Onions</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="chart-container">
+            <canvas id="comparison-chart"></canvas>
+        </div>
+
+        <table class="comparison-table">
+            <thead>
+                <tr>
+                    <th>Vegetable</th>
+                    <th>Market 1 Price</th>
+                    <th>Market 2 Price</th>
+                    <th>Difference</th>
+                    <th>% Difference</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Tomatoes</td>
+                    <td>₹40/kg</td>
+                    <td>₹45/kg</td>
+                    <td>₹5/kg</td>
+                    <td class="trend up">+12.5%</td>
+                </tr>
+                <tr>
+                    <td>Potatoes</td>
+                    <td>₹25/kg</td>
+                    <td>₹22/kg</td>
+                    <td>₹3/kg</td>
+                    <td class="trend down">-12%</td>
+                </tr>
+                <tr>
+                    <td>Onions</td>
+                    <td>₹35/kg</td>
+                    <td>₹38/kg</td>
+                    <td>₹3/kg</td>
+                    <td class="trend up">+8.6%</td>
+                </tr>
+            </tbody>
+        </table>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <a href="../index.html">Home</a>
+                <a href="market.html">Market Prices</a>
+                <a href="compare.html">Compare Rates</a>
+                <a href="bulk.html">Bulk Orders</a>
+            </div>
+            <div class="footer-section">
+                <h3>Help & Support</h3>
+                <a href="help.html">FAQ</a>
+                <a href="help.html#guide">User Guide</a>
+                <a href="help.html#support">Support Center</a>
+            </div>
+            <div class="footer-section">
+                <h3>Connect With Us</h3>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 E-MANDI. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="../js/search.js"></script>
+    <script>
+        // Initialize comparison chart
+        const ctx = document.getElementById('comparison-chart').getContext('2d');
+        new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: ['Tomatoes', 'Potatoes', 'Onions'],
+                datasets: [
+                    {
+                        label: 'Market 1',
+                        data: [40, 25, 35],
+                        backgroundColor: 'rgba(75, 192, 192, 0.5)',
+                        borderColor: 'rgba(75, 192, 192, 1)',
+                        borderWidth: 1
+                    },
+                    {
+                        label: 'Market 2',
+                        data: [45, 22, 38],
+                        backgroundColor: 'rgba(255, 99, 132, 0.5)',
+                        borderColor: 'rgba(255, 99, 132, 1)',
+                        borderWidth: 1
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        title: {
+                            display: true,
+                            text: 'Price (₹/kg)'
+                        }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
